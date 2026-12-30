@@ -41,7 +41,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} dir={getDirection(locale)}>
+    <html lang={locale} dir={getDirection(locale)} data-scroll-behavior="smooth">
       <body>
         <NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC">
           <SiteShell>{children}</SiteShell>

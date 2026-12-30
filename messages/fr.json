@@ -40,7 +40,7 @@
     "decrease": "Diminuer",
     "increase": "Augmenter",
     "compatibilityTitle": "Vous venez d’une ancienne URL ?",
-    "compatibilityText": "Les anciennes URL /{locale}/{country} fonctionnent encore et sont normalisées vers une langue prise en charge.",
+    "compatibilityText": "Les anciennes URL associant langue et pays fonctionnent encore et sont normalisées vers une langue prise en charge.",
     "openLab": "Ouvrir le laboratoire"
   },
   "lab": {

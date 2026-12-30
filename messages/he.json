@@ -40,7 +40,7 @@
     "decrease": "הפחתה",
     "increase": "הוספה",
     "compatibilityTitle": "באים מכתובת ישנה?",
-    "compatibilityText": "קישורים ישנים בצורה /{locale}/{country} עדיין עובדים ונורמליזציה לשפה נתמכת.",
+    "compatibilityText": "קישורים ישנים של שפה ומדינה עדיין עובדים ונורמליזציה לשפה נתמכת.",
     "openLab": "פתחו את המעבדה"
   },
   "lab": {

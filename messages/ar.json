@@ -40,7 +40,7 @@
     "decrease": "إنقاص",
     "increase": "زيادة",
     "compatibilityTitle": "هل تصل من عنوان قديم؟",
-    "compatibilityText": "لا تزال روابط /{locale}/{country} القديمة تعمل ويتم تطبيعها إلى لغة مدعومة.",
+    "compatibilityText": "لا تزال روابط اللغة والدولة القديمة تعمل ويتم تطبيعها إلى لغة مدعومة.",
     "openLab": "افتح المختبر"
   },
   "lab": {

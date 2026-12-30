@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { NextIntlClientProvider } from "next-intl";
+import { NextIntlClientProvider, useTranslations } from "next-intl";
 import { describe, expect, it } from "vitest";
 
 import { FormattingPreview } from "@/components/formatting-preview";
@@ -9,6 +9,9 @@ import { RequestSummary } from "@/components/request-summary";
 import ar from "../messages/ar.json";
 import en from "../messages/en.json";
 import es from "../messages/es.json";
+import fr from "../messages/fr.json";
+import he from "../messages/he.json";
+import zhHans from "../messages/zh-Hans.json";
 
 function renderWithMessages(
   ui: React.ReactNode,
@@ -20,6 +23,11 @@ function renderWithMessages(
       {ui}
     </NextIntlClientProvider>,
   );
+}
+
+function CompatibilityText() {
+  const t = useTranslations("home");
+  return <p>{t("compatibilityText")}</p>;
 }
 
 describe("FormattingPreview", () => {
@@ -46,6 +54,21 @@ describe("RequestSummary", () => {
     renderWithMessages(<RequestSummary country={{ code: null, source: "none" }} />);
     expect(screen.getByText("Not detected")).toBeInTheDocument();
     expect(screen.getByText("Unavailable")).toBeInTheDocument();
+  });
+});
+
+describe("CompatibilityText", () => {
+  it.each([
+    ["en", en],
+    ["es", es],
+    ["fr", fr],
+    ["zh-Hans", zhHans],
+    ["ar", ar],
+    ["he", he],
+  ])("renders compatibility text without ICU variables for %s", (locale, messages) => {
+    const { container } = renderWithMessages(<CompatibilityText />, locale, messages);
+    expect(container.textContent).not.toContain("{locale}");
+    expect(container.textContent).not.toContain("home.compatibilityText");
   });
 });
 

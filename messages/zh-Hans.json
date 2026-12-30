@@ -40,7 +40,7 @@
     "decrease": "减少",
     "increase": "增加",
     "compatibilityTitle": "从旧 URL 进入？",
-    "compatibilityText": "旧版 /{locale}/{country} 链接仍然有效，并会规范化为支持的语言。",
+    "compatibilityText": "旧版的语言和国家网址仍然有效，并会规范化为支持的语言。",
     "openLab": "打开实验室"
   },
   "lab": {

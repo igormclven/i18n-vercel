@@ -40,7 +40,7 @@
     "decrease": "Decrease",
     "increase": "Increase",
     "compatibilityTitle": "Coming from an old URL?",
-    "compatibilityText": "Legacy /{locale}/{country} links still work and are normalized to a supported locale.",
+    "compatibilityText": "Legacy language-and-country URLs still work and are normalized to a supported locale.",
     "openLab": "Open the laboratory"
   },
   "lab": {
