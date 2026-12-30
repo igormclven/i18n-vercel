@@ -1,0 +1,108 @@
+{
+  "common": {
+    "skip": "انتقل إلى المحتوى",
+    "brand": "مختبر i18n",
+    "nav": {
+      "home": "الرئيسية",
+      "lab": "المختبر",
+      "guide": "الدليل"
+    },
+    "language": "اللغة",
+    "footer": "مبني باستخدام Next.js وnext-intl وTailwind CSS."
+  },
+  "home": {
+    "eyebrow": "التدويل بشكل مرئي",
+    "title": "تطبيق واحد. ست طرق لقراءته.",
+    "subtitle": "استكشف التفاوض على اللغة والتنسيق الإقليمي والكتابة من اليمين إلى اليسار باستخدام بيانات طلب حقيقية.",
+    "requestEyebrow": "طلب مباشر",
+    "requestTitle": "ما يعرفه الخادم",
+    "requestDescription": "مستخلص من عنوان URL وملفات تعريف الارتباط وترويسات الطلب. لا يتم اختلاق دولة عندما يكون الكشف غير متاح.",
+    "locale": "اللغة",
+    "direction": "الاتجاه",
+    "country": "الدولة",
+    "source": "المصدر",
+    "notDetected": "لم يتم الكشف",
+    "sources": {
+      "url": "عنوان URL قديم",
+      "vercel": "ترويسة Vercel",
+      "cloudflare": "ترويسة Cloudflare",
+      "accept-language": "منطقة Accept-Language",
+      "none": "غير متاح"
+    },
+    "formatEyebrow": "مخرجات محلية",
+    "formatTitle": "البيانات نفسها بتنسيق محلي",
+    "formatDescription": "غيّر العدد لرؤية قواعد الجمع في ICU والتنسيق حسب اللغة.",
+    "greeting": "مرحبًا!",
+    "items": "{count, plural, =0 {لا عناصر} one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}",
+    "date": "التاريخ",
+    "number": "الرقم",
+    "currency": "العملة",
+    "decrease": "إنقاص",
+    "increase": "زيادة",
+    "compatibilityTitle": "هل تصل من عنوان قديم؟",
+    "compatibilityText": "لا تزال روابط /{locale}/{country} القديمة تعمل ويتم تطبيعها إلى لغة مدعومة.",
+    "openLab": "افتح المختبر"
+  },
+  "lab": {
+    "eyebrow": "مختبر تفاعلي",
+    "title": "شاهد كيف يتم اختيار اللغة",
+    "subtitle": "جرّب المدخلات نفسها التي تحدد الطلب المحلي الحقيقي.",
+    "negotiationTitle": "التفاوض على اللغة",
+    "negotiationDescription": "يحاكي هذا المحاكي أولوية التوثيق. تتم معالجة الطلبات الحقيقية بواسطة next-intl في proxy.ts.",
+    "pathname": "لغة عنوان URL",
+    "cookie": "ملف NEXT_LOCALE",
+    "header": "Accept-Language",
+    "noPrefix": "لا لغة في عنوان URL",
+    "noCookie": "لا يوجد ملف تعريف ارتباط",
+    "result": "النتيجة",
+    "reason": "السبب",
+    "reasons": {
+      "path": "عنوان URL",
+      "cookie": "ملف تعريف الارتباط",
+      "header": "Accept-Language",
+      "default": "الافتراضي"
+    },
+    "countryTitle": "معاينة الدولة",
+    "countryDescription": "معاينة محلية فقط. لا تغير عنوان URL ولا تدعي أنها تحديد موقع جغرافي.",
+    "selectCountry": "اختر دولة",
+    "directionTitle": "اتجاه القراءة",
+    "directionDescription": "تغير العربية والعبرية المستند إلى RTL وتستخدم خصائص تخطيط منطقية.",
+    "ltr": "من اليسار إلى اليمين",
+    "rtl": "من اليمين إلى اليسار",
+    "sample": "يجب أن يتبع هذه الفقرة اتجاه القراءة المحدد.",
+    "fallbackTitle": "سلوك الاحتياطي",
+    "fallbackDescription": "يتم تحميل الرسائل الإنجليزية أولًا ثم تستبدلها رسائل اللغة المطلوبة. تظل المفاتيح المفقودة مقروءة."
+  },
+  "guide": {
+    "eyebrow": "دليل التنفيذ",
+    "title": "بناءة صغيرة بقواعد واضحة",
+    "subtitle": "القرارات المهمة صريحة وقابلة للاختبار وسهلة التوسيع.",
+    "stackTitle": "تقنيات حديثة",
+    "stackText": "Next.js 16 App Router وReact 19 وnext-intl 4 وTailwind CSS 4 وTypeScript الصارم.",
+    "routingTitle": "التوجيه والأولوية",
+    "routingText": "تقع كل صفحة عامة تحت بادئة لغة. يتفاوض الوكيل على اللغة قبل العرض.",
+    "step1Title": "1. أعلن اللغات",
+    "step1Text": "احتفظ باللغات المدعومة واللغة الافتراضية والاتجاه في وحدة واحدة محددة النوع.",
+    "step2Title": "2. حمّل الرسائل",
+    "step2Text": "حمّل الإنجليزية ككتالوج أساسي ثم ادمج رسائل اللغة المطلوبة فوقها.",
+    "step3Title": "3. اعرض HTML محليًا",
+    "step3Text": "حدد lang وdir في تخطيط الجذر المحلي لتتوافق التقنيات المساعدة مع CSS.",
+    "precedence": {
+      "path": "1. اللغة في عنوان URL",
+      "cookie": "2. ملف NEXT_LOCALE",
+      "header": "3. Accept-Language",
+      "default": "4. الإنجليزية افتراضيًا"
+    },
+    "addLocaleTitle": "إضافة لغة",
+    "addLocaleText": "أضف اللغة إلى القائمة المحددة النوع، وقدم كتالوجًا كاملًا، ثم وسّع اختبارات التوجيه وE2E.",
+    "deployTitle": "محلي مقابل Vercel",
+    "deployText": "لا تحتوي الطلبات المحلية عادة على ترويسة تحديد موقع جغرافي. يمكن لـ Vercel توفير x-vercel-ip-country، وتعرض الواجهة المصدر دائمًا.",
+    "codeTitle": "إعداد التوجيه الأساسي",
+    "backHome": "العودة للرئيسية"
+  },
+  "notFound": {
+    "title": "الصفحة غير موجودة",
+    "description": "المسار المطلوب غير موجود في هذه اللغة.",
+    "action": "العودة للرئيسية"
+  }
+}

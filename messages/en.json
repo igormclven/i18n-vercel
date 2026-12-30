@@ -1,0 +1,108 @@
+{
+  "common": {
+    "skip": "Skip to content",
+    "brand": "i18n Lab",
+    "nav": {
+      "home": "Home",
+      "lab": "Laboratory",
+      "guide": "Guide"
+    },
+    "language": "Language",
+    "footer": "Built with Next.js, next-intl and Tailwind CSS."
+  },
+  "home": {
+    "eyebrow": "Internationalization, made visible",
+    "title": "One application. Six ways to read it.",
+    "subtitle": "Explore locale negotiation, regional formatting and RTL with real request data.",
+    "requestEyebrow": "Live request",
+    "requestTitle": "What the server knows",
+    "requestDescription": "Derived from the URL, cookies and request headers. No country is invented when detection is unavailable.",
+    "locale": "Locale",
+    "direction": "Direction",
+    "country": "Country",
+    "source": "Source",
+    "notDetected": "Not detected",
+    "sources": {
+      "url": "Legacy URL",
+      "vercel": "Vercel header",
+      "cloudflare": "Cloudflare header",
+      "accept-language": "Accept-Language region",
+      "none": "Unavailable"
+    },
+    "formatEyebrow": "Localized output",
+    "formatTitle": "The same data, formatted locally",
+    "formatDescription": "Change the quantity to see ICU plural rules and locale-aware formatting.",
+    "greeting": "Hello!",
+    "items": "{count, plural, =0 {No items} one {# item} other {# items}}",
+    "date": "Date",
+    "number": "Number",
+    "currency": "Currency",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "compatibilityTitle": "Coming from an old URL?",
+    "compatibilityText": "Legacy /{locale}/{country} links still work and are normalized to a supported locale.",
+    "openLab": "Open the laboratory"
+  },
+  "lab": {
+    "eyebrow": "Interactive laboratory",
+    "title": "See how a locale is chosen",
+    "subtitle": "Experiment with the same inputs that shape a real localized request.",
+    "negotiationTitle": "Locale negotiation",
+    "negotiationDescription": "This simulator mirrors the documented precedence. Real requests are handled by next-intl in proxy.ts.",
+    "pathname": "URL locale",
+    "cookie": "NEXT_LOCALE cookie",
+    "header": "Accept-Language",
+    "noPrefix": "No URL locale",
+    "noCookie": "No cookie",
+    "result": "Result",
+    "reason": "Reason",
+    "reasons": {
+      "path": "URL",
+      "cookie": "Cookie",
+      "header": "Accept-Language",
+      "default": "Default"
+    },
+    "countryTitle": "Country preview",
+    "countryDescription": "A local-only preview. It does not change the URL or claim to be geolocation.",
+    "selectCountry": "Select a country",
+    "directionTitle": "Reading direction",
+    "directionDescription": "Arabic and Hebrew switch the document to RTL and use logical layout properties.",
+    "ltr": "Left to right",
+    "rtl": "Right to left",
+    "sample": "This paragraph should follow the selected reading direction.",
+    "fallbackTitle": "Fallback behavior",
+    "fallbackDescription": "English messages are loaded first, then localized messages override them. Missing keys therefore remain readable."
+  },
+  "guide": {
+    "eyebrow": "Implementation guide",
+    "title": "A small architecture with clear rules",
+    "subtitle": "The important decisions are explicit, testable and easy to extend.",
+    "stackTitle": "Modern stack",
+    "stackText": "Next.js 16 App Router, React 19, next-intl 4, Tailwind CSS 4 and strict TypeScript.",
+    "routingTitle": "Routing and precedence",
+    "routingText": "Every public page lives under a locale prefix. The proxy negotiates the locale before rendering.",
+    "step1Title": "1. Declare locales",
+    "step1Text": "Keep the supported locales, default locale and direction in one typed module.",
+    "step2Title": "2. Load messages",
+    "step2Text": "Load English as the base catalog and merge the requested locale over it.",
+    "step3Title": "3. Render localized HTML",
+    "step3Text": "Set lang and dir in the localized root layout so assistive technology and CSS agree.",
+    "precedence": {
+      "path": "1. Locale in the URL",
+      "cookie": "2. NEXT_LOCALE cookie",
+      "header": "3. Accept-Language",
+      "default": "4. English default"
+    },
+    "addLocaleTitle": "Adding a locale",
+    "addLocaleText": "Add the locale to the typed list, provide a complete message catalog, then extend routing and E2E coverage.",
+    "deployTitle": "Local vs Vercel",
+    "deployText": "Local requests usually have no geolocation header. Vercel can provide x-vercel-ip-country; the UI always labels the source.",
+    "codeTitle": "Core routing configuration",
+    "backHome": "Back home"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The requested route does not exist in this locale.",
+    "action": "Back home"
+  }
+}

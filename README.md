@@ -1,52 +1,98 @@
----
-name: i18n in Edge functions
-slug: edge-functions-i18n
-description: This template shows how to redirect users based on i18n configuration.
-framework: Next.js
-useCase: Edge Functions
-css: Tailwind
-deployUrl: https://vercel.com/new/clone?repository-url=https://github.com/vercel/examples/tree/main/edge-functions/i18n&project-name=i18n&repository-name=i18n
-demoUrl: https://edge-functions-i18n.vercel.app
----
+# i18n Lab
 
-# i18n
+Laboratorio autocontenido de internacionalización construido con Next.js 16, App Router, `next-intl`, React 19, Tailwind CSS 4 y TypeScript estricto.
 
-This example shows how to redirect users based on i18n configuration.
+El ejemplo migra el template original de Vercel y añade negociación de idioma, persistencia por cookie, formatos regionales, plurales ICU, soporte RTL, detección honesta de país y compatibilidad con las URL antiguas.
 
-## Demo
+## Stack
 
-https://middleware-i18n.vercel.app
+- Next.js `16.5.3`
+- React y React DOM `19.3.1`
+- `next-intl 4.17.5`
+- Tailwind CSS `4.3.5`
+- TypeScript `7.1.2`
+- Node.js `26.15.1` y npm `12.2.3`
+- Vitest, Testing Library y Playwright
 
-## How to Use
-
-You can choose from one of the following two methods to use this repository:
-
-### One-Click Deploy
-
-Deploy the example using [Vercel](https://vercel.com?utm_source=github&utm_medium=readme&utm_campaign=vercel-examples):
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/examples/tree/main/edge-functions/i18n&project-name=i18n&repository-name=i18n)
-
-### Clone and Deploy
-
-Execute [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) with [npm](https://docs.npmjs.com/cli/init) or [Yarn](https://yarnpkg.com/lang/en/docs/cli/create/) to bootstrap the example:
+## Desarrollo
 
 ```bash
-npx create-next-app --example https://github.com/vercel/examples/tree/main/edge-functions/i18n i18n
-# or
-yarn create next-app --example https://github.com/vercel/examples/tree/main/edge-functions/i18n i18n
-```
-
-Next, run Next.js in development mode:
-
-```bash
-npm install
+npm ci
 npm run dev
-
-# or
-
-yarn
-yarn dev
 ```
 
-Deploy it to the cloud with [Vercel](https://vercel.com/new?utm_source=github&utm_medium=readme&utm_campaign=edge-middleware-eap) ([Documentation](https://nextjs.org/docs/deployment)).
+La aplicación queda disponible en `http://localhost:3000`.
+
+## Rutas
+
+| Ruta                    | Comportamiento                                   |
+| ----------------------- | ------------------------------------------------ |
+| `/`                     | Negocia el idioma y redirige a su prefijo.       |
+| `/{locale}`             | Página principal localizada.                     |
+| `/{locale}/laboratorio` | Simulador de idioma, país y dirección.           |
+| `/{locale}/guia`        | Guía de arquitectura y extensión.                |
+| `/{locale}/{country}`   | Compatibilidad con las URL del ejemplo original. |
+| `/robots.txt`           | Reglas estáticas para crawlers.                  |
+
+Idiomas iniciales: `en`, `es`, `fr`, `zh-Hans`, `ar` y `he`. El idioma por defecto es `en`.
+
+## Reglas de negociación
+
+La precedencia es:
+
+1. Idioma explícito en la URL.
+2. Cookie `NEXT_LOCALE`.
+3. `Accept-Language`.
+4. Inglés por defecto.
+
+Las etiquetas antiguas se normalizan con redirecciones 308. Por ejemplo:
+
+- `/cn/mx` → `/zh-Hans/mx`
+- `/es-MX/mx` → `/es/mx`
+- `/zh-CN/cn` → `/zh-Hans/cn`
+
+## Detección de país
+
+El país se obtiene, en este orden, de:
+
+1. La URL de compatibilidad.
+2. `x-vercel-ip-country`.
+3. `cf-ipcountry`.
+4. La región de `Accept-Language`.
+
+Si no hay una fuente válida, la interfaz muestra **No detectado**. No se inventa un país. El selector del laboratorio es una simulación local y no modifica la URL.
+
+## Mensajes y fallback
+
+Los catálogos están en `messages/{locale}.json`. Se carga primero inglés como base y después se fusionan las claves del idioma solicitado. Las pruebas verifican que todos los catálogos tengan la misma estructura.
+
+Para añadir un idioma:
+
+1. Añádelo a `src/lib/locale.ts`.
+2. Crea `messages/{locale}.json` completo.
+3. Define su dirección y moneda en `localeMeta`.
+4. Amplía las pruebas de negociación y E2E.
+
+## Scripts
+
+```bash
+npm run dev
+npm run build
+npm run start
+npm run typecheck
+npm run lint
+npm run format
+npm run format:check
+npm test
+npm run test:e2e
+npm run check
+npm run audit
+```
+
+`npm run check` ejecuta formato, lint, tipos, pruebas unitarias/componentes y build. Playwright levanta una instancia de producción en el puerto `3109`.
+
+## Configuración opcional
+
+`NEXT_PUBLIC_SITE_URL` permite establecer la base de los metadatos canónicos. Si no se define, se usa `http://localhost:3000`.
+
+No se requieren secretos, base de datos, APIs externas ni servicios de backend. El repositorio no modifica CI ni configuración de despliegue.

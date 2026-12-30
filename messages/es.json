@@ -1,0 +1,108 @@
+{
+  "common": {
+    "skip": "Saltar al contenido",
+    "brand": "Laboratorio i18n",
+    "nav": {
+      "home": "Inicio",
+      "lab": "Laboratorio",
+      "guide": "Guía"
+    },
+    "language": "Idioma",
+    "footer": "Creado con Next.js, next-intl y Tailwind CSS."
+  },
+  "home": {
+    "eyebrow": "La internacionalización, a la vista",
+    "title": "Una aplicación. Seis formas de leerla.",
+    "subtitle": "Explora la negociación de idioma, los formatos regionales y RTL con datos reales de la petición.",
+    "requestEyebrow": "Petición en vivo",
+    "requestTitle": "Lo que sabe el servidor",
+    "requestDescription": "Se deduce de la URL, las cookies y las cabeceras. No se inventa un país cuando la detección no está disponible.",
+    "locale": "Idioma",
+    "direction": "Dirección",
+    "country": "País",
+    "source": "Origen",
+    "notDetected": "No detectado",
+    "sources": {
+      "url": "URL antigua",
+      "vercel": "Cabecera de Vercel",
+      "cloudflare": "Cabecera de Cloudflare",
+      "accept-language": "Región de Accept-Language",
+      "none": "No disponible"
+    },
+    "formatEyebrow": "Salida localizada",
+    "formatTitle": "Los mismos datos, con formato local",
+    "formatDescription": "Cambia la cantidad para ver las reglas ICU de plural y el formato regional.",
+    "greeting": "¡Hola!",
+    "items": "{count, plural, =0 {Sin elementos} one {# elemento} other {# elementos}}",
+    "date": "Fecha",
+    "number": "Número",
+    "currency": "Moneda",
+    "decrease": "Restar",
+    "increase": "Sumar",
+    "compatibilityTitle": "¿Vienes desde una URL antigua?",
+    "compatibilityText": "Las URL antiguas /{locale}/{country} siguen funcionando y se normalizan a un idioma admitido.",
+    "openLab": "Abrir el laboratorio"
+  },
+  "lab": {
+    "eyebrow": "Laboratorio interactivo",
+    "title": "Mira cómo se elige un idioma",
+    "subtitle": "Experimenta con las mismas entradas que determinan una petición localizada real.",
+    "negotiationTitle": "Negociación de idioma",
+    "negotiationDescription": "Este simulador reproduce la precedencia documentada. Las peticiones reales las gestiona next-intl en proxy.ts.",
+    "pathname": "Idioma de la URL",
+    "cookie": "Cookie NEXT_LOCALE",
+    "header": "Accept-Language",
+    "noPrefix": "Sin idioma en la URL",
+    "noCookie": "Sin cookie",
+    "result": "Resultado",
+    "reason": "Motivo",
+    "reasons": {
+      "path": "URL",
+      "cookie": "Cookie",
+      "header": "Accept-Language",
+      "default": "Valor por defecto"
+    },
+    "countryTitle": "Vista previa de país",
+    "countryDescription": "Una vista previa solo local. No cambia la URL ni afirma ser geolocalización.",
+    "selectCountry": "Selecciona un país",
+    "directionTitle": "Dirección de lectura",
+    "directionDescription": "El árabe y el hebreo cambian el documento a RTL y usan propiedades de diseño lógicas.",
+    "ltr": "De izquierda a derecha",
+    "rtl": "De derecha a izquierda",
+    "sample": "Este párrafo debe seguir la dirección de lectura seleccionada.",
+    "fallbackTitle": "Comportamiento del fallback",
+    "fallbackDescription": "Primero se cargan los mensajes en inglés y después se sobrescriben con el idioma solicitado. Las claves ausentes siguen siendo legibles."
+  },
+  "guide": {
+    "eyebrow": "Guía de implementación",
+    "title": "Una arquitectura pequeña con reglas claras",
+    "subtitle": "Las decisiones importantes son explícitas, verificables y fáciles de ampliar.",
+    "stackTitle": "Stack moderno",
+    "stackText": "Next.js 16 App Router, React 19, next-intl 4, Tailwind CSS 4 y TypeScript estricto.",
+    "routingTitle": "Rutas y precedencia",
+    "routingText": "Todas las páginas públicas viven bajo un prefijo de idioma. El proxy negocia el idioma antes de renderizar.",
+    "step1Title": "1. Declara los idiomas",
+    "step1Text": "Mantén los idiomas admitidos, el idioma por defecto y la dirección en un módulo tipado.",
+    "step2Title": "2. Carga los mensajes",
+    "step2Text": "Carga inglés como catálogo base y fusiona encima los mensajes del idioma solicitado.",
+    "step3Title": "3. Renderiza HTML localizado",
+    "step3Text": "Define lang y dir en el layout raíz localizado para que accesibilidad y CSS coincidan.",
+    "precedence": {
+      "path": "1. Idioma en la URL",
+      "cookie": "2. Cookie NEXT_LOCALE",
+      "header": "3. Accept-Language",
+      "default": "4. Inglés por defecto"
+    },
+    "addLocaleTitle": "Añadir un idioma",
+    "addLocaleText": "Añade el idioma a la lista tipada, aporta un catálogo completo y amplía las pruebas de routing y E2E.",
+    "deployTitle": "Local vs Vercel",
+    "deployText": "Las peticiones locales no suelen tener cabecera de geolocalización. Vercel puede aportar x-vercel-ip-country; la UI siempre muestra el origen.",
+    "codeTitle": "Configuración central de rutas",
+    "backHome": "Volver al inicio"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "La ruta solicitada no existe en este idioma.",
+    "action": "Volver al inicio"
+  }
+}

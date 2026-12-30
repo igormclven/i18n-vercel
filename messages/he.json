@@ -1,0 +1,108 @@
+{
+  "common": {
+    "skip": "דלג לתוכן",
+    "brand": "מעבדת i18n",
+    "nav": {
+      "home": "בית",
+      "lab": "מעבדה",
+      "guide": "מדריך"
+    },
+    "language": "שפה",
+    "footer": "נבנה עם Next.js, next-intl ו-Tailwind CSS."
+  },
+  "home": {
+    "eyebrow": "בינאום אמיתי, מוצג בחוש",
+    "title": "אפליקציה אחת. שש דרכים לקרוא אותה.",
+    "subtitle": "גלו משא ומתן על שפה, עיצוב אזורי וכתיבה מימין לשמאל עם נתוני בקשה אמיתיים.",
+    "requestEyebrow": "בקשה בזמן אמת",
+    "requestTitle": "מה השרת יודע",
+    "requestDescription": "נגזר מה-URL, מקובצי Cookie ומכותרות הבקשה. לא בוחרים מדינה כשזיהוי אינו זמין.",
+    "locale": "שפה",
+    "direction": "כיוון",
+    "country": "מדינה",
+    "source": "מקור",
+    "notDetected": "לא זוהה",
+    "sources": {
+      "url": "URL ישן",
+      "vercel": "כותרת Vercel",
+      "cloudflare": "כותרת Cloudflare",
+      "accept-language": "אזור Accept-Language",
+      "none": "לא זמין"
+    },
+    "formatEyebrow": "פלט מקומי",
+    "formatTitle": "אותם נתונים, בפורמט מקומי",
+    "formatDescription": "שנו את הכמות כדי לראות כללי ריבוי של ICU ועיצוב לפי שפה.",
+    "greeting": "שלום!",
+    "items": "{count, plural, =0 {אין פריטים} one {פריט אחד} two {שני פריטים} other {# פריטים}}",
+    "date": "תאריך",
+    "number": "מספר",
+    "currency": "מטבע",
+    "decrease": "הפחתה",
+    "increase": "הוספה",
+    "compatibilityTitle": "באים מכתובת ישנה?",
+    "compatibilityText": "קישורים ישנים בצורה /{locale}/{country} עדיין עובדים ונורמליזציה לשפה נתמכת.",
+    "openLab": "פתחו את המעבדה"
+  },
+  "lab": {
+    "eyebrow": "מעבדה אינטראקטיבית",
+    "title": "ראו כיצד נבחרת שפה",
+    "subtitle": "נסו את אותם קלטים שמעצבים בקשה מקומית אמיתית.",
+    "negotiationTitle": "משא ומתן על שפה",
+    "negotiationDescription": "הסימולטור מחזיר את סדר העדיפות המתועד. בקשות אמיתיות מטופלות על ידי next-intl ב-proxy.ts.",
+    "pathname": "שפת URL",
+    "cookie": "קובץ NEXT_LOCALE",
+    "header": "Accept-Language",
+    "noPrefix": "אין שפה ב-URL",
+    "noCookie": "אין קובץ Cookie",
+    "result": "תוצאה",
+    "reason": "סיבה",
+    "reasons": {
+      "path": "URL",
+      "cookie": "Cookie",
+      "header": "Accept-Language",
+      "default": "ברירת מחדל"
+    },
+    "countryTitle": "תצוגה מקדימה של מדינה",
+    "countryDescription": "תצוגה מקומית בלבד. היא לא משנה את ה-URL ואינה טוענת להיות Geolocation.",
+    "selectCountry": "בחרו מדינה",
+    "directionTitle": "כיוון קריאה",
+    "directionDescription": "ערבית ועברית מחלפות את המסמך ל-RTL ומשתמשות בתכונות פריסה לוגיות.",
+    "ltr": "משמאל לימין",
+    "rtl": "מימין לשמאל",
+    "sample": "הפסקה הזו צריכה לפעול לפי כיוון הקריאה שנבחר.",
+    "fallbackTitle": "התנהגות גיבוי",
+    "fallbackDescription": "הודעות באנגלית נטענות תחילה, ואחר כך הודעות השפה המבוקשת דורסות אותן. מפתחות חסרים נשארים קריאים."
+  },
+  "guide": {
+    "eyebrow": "מדריך יישום",
+    "title": "ארכיטקטורה קטנה עם כללים ברורים",
+    "subtitle": "ההחלטות החשובות מפורשות, ניתנות לבדיקה וקלות להרחבה.",
+    "stackTitle": "סטאק מודרני",
+    "stackText": "Next.js 16 App Router, React 19, next-intl 4, Tailwind CSS 4 ו-TypeScript קפדני.",
+    "routingTitle": "ניתוב ועדיפות",
+    "routingText": "כל עמוד ציבורי נמצא תחת קידומת שפה. ה-Proxy מנהל משא ומתן על השפה לפני הרינדור.",
+    "step1Title": "1. הצהרת שפות",
+    "step1Text": "שמרו את השפות הנתמכות, שפת ברירת המחדל והכיוון במודול אחד עם טיפוסים.",
+    "step2Title": "2. טעינת הודעות",
+    "step2Text": "טענו אנגלית כקטלוג בסיס ואז מזגים אליו את הודעות השפה המבוקשת.",
+    "step3Title": "3. רינדור HTML מקומי",
+    "step3Text": "הגדירו lang ו-dir בלייאאוט השורש המקומי כדי לסנכרן נגישות ו-CSS.",
+    "precedence": {
+      "path": "1. שפה ב-URL",
+      "cookie": "2. קובץ NEXT_LOCALE",
+      "header": "3. Accept-Language",
+      "default": "4. אנגלית כברירת מחדל"
+    },
+    "addLocaleTitle": "הוספת שפה",
+    "addLocaleText": "הוסיפו את השפה לרשימה המטופלת, ספקו קטלוג הודעות מלא והרחיבו בדיקות ניתוב ו-E2E.",
+    "deployTitle": "מקומי מול Vercel",
+    "deployText": "לבקשות מקומיות בדרך כלל אין כותרת Geolocation. Vercel יכול לספק x-vercel-ip-country; הממשק מציג תמיד את המקור.",
+    "codeTitle": "תצורת הניתוב המרכזית",
+    "backHome": "חזרה לבית"
+  },
+  "notFound": {
+    "title": "העמוד לא נמצא",
+    "description": "הנתיב המבוקש אינו קיים בשפה הזו.",
+    "action": "חזרה לבית"
+  }
+}

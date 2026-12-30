@@ -1,0 +1,108 @@
+{
+  "common": {
+    "skip": "跳到主要内容",
+    "brand": "i18n 实验室",
+    "nav": {
+      "home": "首页",
+      "lab": "实验室",
+      "guide": "指南"
+    },
+    "language": "语言",
+    "footer": "使用 Next.js、next-intl 和 Tailwind CSS 构建。"
+  },
+  "home": {
+    "eyebrow": "让国际化清晰可见",
+    "title": "一个应用，六种阅读方式。",
+    "subtitle": "通过真实请求数据探索语言协商、区域格式和从右到左排版。",
+    "requestEyebrow": "实时请求",
+    "requestTitle": "服务器知道什么",
+    "requestDescription": "信息来自 URL、Cookie 和请求头。无法检测时不会虚构国家。",
+    "locale": "语言",
+    "direction": "方向",
+    "country": "国家",
+    "source": "来源",
+    "notDetected": "未检测到",
+    "sources": {
+      "url": "旧版 URL",
+      "vercel": "Vercel 请求头",
+      "cloudflare": "Cloudflare 请求头",
+      "accept-language": "Accept-Language 区域",
+      "none": "不可用"
+    },
+    "formatEyebrow": "本地化输出",
+    "formatTitle": "相同的数据，本地的格式",
+    "formatDescription": "调整数量，查看 ICU 复数规则和区域格式。",
+    "greeting": "你好！",
+    "items": "{count, plural, =0 {没有项目} other {# 个项目}}",
+    "date": "日期",
+    "number": "数字",
+    "currency": "货币",
+    "decrease": "减少",
+    "increase": "增加",
+    "compatibilityTitle": "从旧 URL 进入？",
+    "compatibilityText": "旧版 /{locale}/{country} 链接仍然有效，并会规范化为支持的语言。",
+    "openLab": "打开实验室"
+  },
+  "lab": {
+    "eyebrow": "交互实验室",
+    "title": "看看如何选择语言",
+    "subtitle": "用决定真实本地化请求的相同输入进行实验。",
+    "negotiationTitle": "语言协商",
+    "negotiationDescription": "此模拟器复现文档中的优先级。真实请求由 proxy.ts 中的 next-intl 处理。",
+    "pathname": "URL 语言",
+    "cookie": "NEXT_LOCALE Cookie",
+    "header": "Accept-Language",
+    "noPrefix": "URL 中没有语言",
+    "noCookie": "没有 Cookie",
+    "result": "结果",
+    "reason": "原因",
+    "reasons": {
+      "path": "URL",
+      "cookie": "Cookie",
+      "header": "Accept-Language",
+      "default": "默认"
+    },
+    "countryTitle": "国家预览",
+    "countryDescription": "仅用于本地预览，不会更改 URL，也不声称是地理定位。",
+    "selectCountry": "选择国家",
+    "directionTitle": "阅读方向",
+    "directionDescription": "阿拉伯语和希伯来语将文档切换为 RTL，并使用逻辑布局属性。",
+    "ltr": "从左到右",
+    "rtl": "从右到左",
+    "sample": "此段落应遵循所选阅读方向。",
+    "fallbackTitle": "回退行为",
+    "fallbackDescription": "先加载英语消息，再用目标语言覆盖。缺少的键仍然可读。"
+  },
+  "guide": {
+    "eyebrow": "实现指南",
+    "title": "小而清晰的架构",
+    "subtitle": "重要决策明确、可测试且易于扩展。",
+    "stackTitle": "现代技术栈",
+    "stackText": "Next.js 16 App Router、React 19、next-intl 4、Tailwind CSS 4 和严格 TypeScript。",
+    "routingTitle": "路由与优先级",
+    "routingText": "每个公共页面都位于语言前缀下。代理会在渲染前协商语言。",
+    "step1Title": "1. 声明语言",
+    "step1Text": "将支持的语言、默认语言和方向集中放在一个类型化模块中。",
+    "step2Title": "2. 加载消息",
+    "step2Text": "先加载英语作为基础目录，再合并目标语言的消息。",
+    "step3Title": "3. 渲染本地化 HTML",
+    "step3Text": "在本地化根布局中设置 lang 和 dir，使辅助技术与 CSS 保持一致。",
+    "precedence": {
+      "path": "1. URL 中的语言",
+      "cookie": "2. NEXT_LOCALE Cookie",
+      "header": "3. Accept-Language",
+      "default": "4. 默认英语"
+    },
+    "addLocaleTitle": "添加语言",
+    "addLocaleText": "将语言添加到类型化列表，提供完整消息目录，然后扩展路由和 E2E 测试。",
+    "deployTitle": "本地与 Vercel",
+    "deployText": "本地请求通常没有地理定位请求头。Vercel 可提供 x-vercel-ip-country；界面始终标明来源。",
+    "codeTitle": "核心路由配置",
+    "backHome": "返回首页"
+  },
+  "notFound": {
+    "title": "页面未找到",
+    "description": "请求的路由不存在于此语言中。",
+    "action": "返回首页"
+  }
+}
